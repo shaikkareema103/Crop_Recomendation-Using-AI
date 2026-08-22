@@ -21,13 +21,16 @@ def index():
 @app.route("/predict", methods=['POST'])
 def predict():
     # Get input data from the form
-    N = request.form.get('Nitrogen')
-    P = request.form.get('Phosporus')
-    K = request.form.get('Potassium')
-    temp = request.form.get('Temperature')
-    humidity = request.form.get('Humidity')
-    ph = request.form.get('Ph')
-    rainfall = request.form.get('Rainfall')
+    try:
+        N = float(request.form.get('Nitrogen'))
+        P = float(request.form.get('Phosporus'))
+        K = float(request.form.get('Potassium'))
+        temp = float(request.form.get('Temperature'))
+        humidity = float(request.form.get('Humidity'))
+        ph = float(request.form.get('Ph'))
+        rainfall = float(request.form.get('Rainfall'))
+    except (TypeError, ValueError):
+        return render_template('index.html', result="Please enter valid numbers in every field.")
 
     # Create feature list and reshape
     feature_list = [N, P, K, temp, humidity, ph, rainfall]
